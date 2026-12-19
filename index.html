@@ -1,0 +1,18 @@
+<!doctype html><html lang=ko><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>포커스 데스크 · 파형 필터 설계</title><link rel=stylesheet href="./desk.css">
+<header><b>∿　WAVEFORM LAB</b><small>FILTER DESIGN STUDIES</small><strong>FOCUS　/　07</strong></header>
+<h1>포커스 데스크</h1>
+<section id=source><select id=example aria-label="입력 신호"><option>합성 신호 A</option><option>기저선 변동 B</option><option>전원 간섭 C</option><option>로컬 CSV</option></select><span id=meta></span><button onclick="location.reload()">처음부터</button></section>
+<section hidden id=files>쉼표 구분 · 첫 행 열 이름 · 따옴표 없음 · 16 ~ 65,536행<br><input type=file id=file accept=".csv"> 신호 열 <input id=col value=x> 시간 열 <input id=time placeholder="선택"><select id=unit><option value=1>초</option><option value=.001>ms</option></select> 또는 실제 Fs (Hz) <input id=rate><button id=read>읽기</button><br>시간 열 우선 · 균등 간격 허용 오차 0.001% · 시간 열이 없으면 결측 여부와 균등 샘플링을 직접 확인하세요.</section>
+<main><div><nav id=tabs></nav><div id=charts></div></div>
+<aside><article><strong id=step></strong><h2 id=title></h2>
+<div id=observe><h3>① 시간 파형 살펴보기</h3>느린 움직임에 어떤 빠른 진동이 섞여 있나요?<hr><h3>② 주파수 성분 확인하기</h3>가장 높은 봉우리의 위치를 읽어 보세요.<hr><h3>③ 남길 대역 정하기</h3>같은 파형이라도 목적에 따라 보존할 성분이 달라집니다.<p><button class=go id=start>목표 설정으로　→</button></p></div>
+<div id=goal hidden><label>보존·저지 구간 (Hz)<select id=kind><option value=LP>낮은 쪽 보존</option><option value=HP>높은 쪽 보존</option><option value=BP>가운데 보존</option><option value=N>특정 한 점 제거</option></select></label><p id=hint></p>
+<label>보존 경계<input id=pass></label><label>저지 경계<input id=stopHz></label><label>허용 손실 (dB)<input id=loss value=0.5></label><label>최소 감쇠 (dB)<input id=reject value=30></label><button id=sample>예시 목표 채우기</button> <button class=go id=next>설계로 →</button></div>
+<div id=designBox hidden><p id=summary></p><label>필터<select id=type><option value=LP>저역통과 LPF</option><option value=HP>고역통과 HPF</option><option value=BP>대역통과 BPF</option><option value=N>노치</option></select></label>
+<div id=butter>Butterworth · BPF 실제 차수는 2배<label>원형 차수<input id=n></label><button id=auto>목표로 차수와 차단점 계산</button></div>
+<label id=quality>품질 계수 Q<input id=q value=25></label><label><span id=cutLabel>차단점 Hz</span><input id=cut></label>
+<button id=back>목표 수정</button> <button class=go id=apply>적용하기</button></div>
+<div role=alert id=error></div></article>
+<article id=result hidden></article></aside></main>
+<footer>모든 계산은 이 브라우저에서만 실행됩니다.　·　교육용 시뮬레이션　·　의료 판단 및 실물 계측용 아님</footer>
+<script src="./dsp.js"></script><script src="./export.js"></script><script src="./desk.js"></script><script src="./plot.js"></script></html>
